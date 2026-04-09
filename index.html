@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluidNC Config Validator</title>
+
+    <!-- CodeMirror 5 from CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>FluidNC Config Validator</h1>
+        <div class="controls">
+            <select id="board-select">
+                <option value="Hen">Serama Hen</option>
+                <option value="Rooster">Serama Rooster</option>
+            </select>
+            <label class="file-label">
+                Upload YAML
+                <input type="file" id="file-input" accept=".yaml,.yml,.txt">
+            </label>
+            <button id="validate-btn">Validate</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="editor-panel">
+            <textarea id="config-editor"></textarea>
+        </div>
+        <div class="results-panel">
+            <div id="summary-banner" class="empty">Paste or upload a config file to validate</div>
+            <div class="results-tabs">
+                <button class="active" data-tab="messages">Messages</button>
+                <button data-tab="pins">Pin Summary</button>
+            </div>
+            <div id="messages-list"></div>
+            <div id="pin-summary"></div>
+        </div>
+    </main>
+
+    <!-- CodeMirror JS from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/yaml/yaml.min.js"></script>
+
+    <!-- Validator modules (order matters: dependencies first) -->
+    <script src="js/boards.js"></script>
+    <script src="js/tokenizer.js"></script>
+    <script src="js/pin-tracker.js"></script>
+    <script src="js/schema.js"></script>
+    <script src="js/validator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
